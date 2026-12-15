@@ -3,12 +3,10 @@ package org.example.ejerciciojavafx.controllers;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import org.example.ejerciciojavafx.common.AppContext;
 import org.example.ejerciciojavafx.models.Vehiculo;
 
@@ -31,6 +29,8 @@ public class VehiculoController implements Initializable {
     private TextField txtBuscar;
 
     private ObservableList<Vehiculo> vehiculos;
+    @FXML
+    private Button btnEliminar;
 
     /**
      * Inicializa el controlador configurando las columnas de la tabla
@@ -63,6 +63,37 @@ public class VehiculoController implements Initializable {
             filter();
         });
     }
+
+    @FXML
+    public void eliminar(ActionEvent actionEvent) {
+        Vehiculo vehiculo = tblListadoVehiculos.getSelectionModel().getSelectedItem();
+
+        if (vehiculo == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText(null);
+            alert.setTitle("Error");
+            alert.setContentText("Selecciona un vehículo para eliminar");
+            alert.showAndWait();
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText(null);
+        alert.setTitle("Borrando...");
+        alert.setContentText("¿Desea borrar el vehículo " + vehiculo.getMatricula() + "?");
+
+        ButtonType okButton = new ButtonType("Sí", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(okButton, noButton);
+        var result = alert.showAndWait();
+
+        if (result.isPresent() && result.get() == okButton) {
+            vehiculos.remove(vehiculo);
+            filter();
+        }
+    }
+
+
     private void filter() {
         String texto = txtBuscar.getText().toUpperCase();
         String tipo = cmbTipo.getValue();
