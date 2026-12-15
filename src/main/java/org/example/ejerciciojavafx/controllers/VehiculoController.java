@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import org.example.ejerciciojavafx.common.AppContext;
+import org.example.ejerciciojavafx.models.Reparacion;
 import org.example.ejerciciojavafx.models.Vehiculo;
 
 import java.net.URL;
@@ -31,6 +32,14 @@ public class VehiculoController implements Initializable {
     private ObservableList<Vehiculo> vehiculos;
     @FXML
     private Button btnEliminar;
+    @FXML
+    private Label lblFurgonetas;
+    @FXML
+    private Label lblTurismos;
+    @FXML
+    private Label lblMotos;
+    @FXML
+    private Label lblTotal;
 
     /**
      * Inicializa el controlador configurando las columnas de la tabla
@@ -62,6 +71,7 @@ public class VehiculoController implements Initializable {
         cmbTipo.valueProperty().addListener((observable, oldValue, newValue)->{
             filter();
         });
+        actualizarResumen();
     }
 
     @FXML
@@ -89,6 +99,7 @@ public class VehiculoController implements Initializable {
 
         if (result.isPresent() && result.get() == okButton) {
             vehiculos.remove(vehiculo);
+            actualizarResumen();
             filter();
         }
     }
@@ -110,5 +121,31 @@ public class VehiculoController implements Initializable {
         }
 
         tblListadoVehiculos.setItems(resultado);
+    }
+
+    private void actualizarResumen() {
+        int turismos = 0;
+        int furgonetas = 0;
+        int motos = 0;
+        double total = 0;
+
+        for (Vehiculo vehiculo : vehiculos) {
+            if (vehiculo.getTipo().equals("Turismo")) {
+                turismos++;
+            } else if (vehiculo.getTipo().equals("Furgoneta")) {
+                furgonetas++;
+            } else if (vehiculo.getTipo().equals("Moto")) {
+                motos++;
+            }
+
+            for (Reparacion reparacion : vehiculo.getReparaciones()) {
+                total += reparacion.getImporte();
+            }
+        }
+
+        lblTurismos.setText("Turismos: " + turismos);
+        lblFurgonetas.setText("Furgonetas: " + furgonetas);
+        lblMotos.setText("Motos: " + motos);
+        lblTotal.setText("Total facturado: " + String.format("%.2f €", total));
     }
 }

@@ -6,6 +6,7 @@ import javafx.collections.ObservableList;
 import javafx.stage.Stage;
 import org.example.ejerciciojavafx.common.AppContext;
 import org.example.ejerciciojavafx.common.SceneNavigator;
+import org.example.ejerciciojavafx.models.Reparacion;
 import org.example.ejerciciojavafx.models.Vehiculo;
 
 import java.io.IOException;
@@ -37,9 +38,18 @@ public class Aplication extends Application {
      * @param vehiculos lista observable en la que se insertan los vehículos
      */
     private void loadData(ObservableList<Vehiculo> vehiculos) {
-        vehiculos.add(createVehiculo("1234ABC", "Turismo", "600111222", "Ana López", LocalDate.now()));
-        vehiculos.add(createVehiculo("5678DEF", "Moto", "600333444", "Juan Pérez", LocalDate.now()));
-        vehiculos.add(createVehiculo("9012GHI", "Furgoneta", "600555666", "Marta Ruiz", LocalDate.now()));
+        Vehiculo v1 = createVehiculo("1234ABC", "Turismo", "600111222", "Ana López", LocalDate.now());
+        v1.getReparaciones().add(createReparacion(LocalDate.now(), "Cambio de frenos", 120.0));
+        v1.getReparaciones().add(createReparacion(LocalDate.now(), "Cambio de aceite", 45.5));
+
+        Vehiculo v2 = createVehiculo("5678DEF", "Moto", "600333444", "Juan Pérez", LocalDate.now());
+        v2.getReparaciones().add(createReparacion(LocalDate.now(), "Rueda trasera", 80.0));
+
+        Vehiculo v3 = createVehiculo("9012GHI", "Furgoneta", "600555666", "Marta Ruiz", LocalDate.now());
+
+        vehiculos.add(v1);
+        vehiculos.add(v2);
+        vehiculos.add(v3);
     }
 
     /**
@@ -60,5 +70,13 @@ public class Aplication extends Application {
         vehiculo.setPropietario(propietario);
         vehiculo.setFecha(fecha);
         return vehiculo;
+    }
+
+    private Reparacion createReparacion(LocalDate fecha, String motivo, Double importe) {
+        Reparacion reparacion = new Reparacion();
+        reparacion.setFecha(fecha);
+        reparacion.setMotivo(motivo);
+        reparacion.setImporte(importe);
+        return reparacion;
     }
 }
