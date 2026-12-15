@@ -81,6 +81,7 @@
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </padding>
             </Button>
+            <Button fx:id="btnReparaciones" mnemonicParsing="false" onAction="#mover" text="Reparaciones" />
          </children>
          <VBox.margin>
             <Insets bottom="20.0" left="60.0" right="60.0" top="20.0" />

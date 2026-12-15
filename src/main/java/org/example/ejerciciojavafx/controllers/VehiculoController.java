@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import org.example.ejerciciojavafx.common.AppContext;
+import org.example.ejerciciojavafx.common.SceneNavigator;
 import org.example.ejerciciojavafx.models.Reparacion;
 import org.example.ejerciciojavafx.models.Vehiculo;
 
@@ -40,6 +41,8 @@ public class VehiculoController implements Initializable {
     private Label lblMotos;
     @FXML
     private Label lblTotal;
+    @FXML
+    private Button btnReparaciones;
 
     /**
      * Inicializa el controlador configurando las columnas de la tabla
@@ -104,6 +107,11 @@ public class VehiculoController implements Initializable {
         }
     }
 
+    @Deprecated
+    public void nuevo(ActionEvent actionEvent) {
+        SceneNavigator.navigateTo("vehiculo-form-view.fxml","Alta de vehículo");
+    }
+
 
     private void filter() {
         String texto = txtBuscar.getText().toUpperCase();
@@ -147,5 +155,10 @@ public class VehiculoController implements Initializable {
         lblFurgonetas.setText("Furgonetas: " + furgonetas);
         lblMotos.setText("Motos: " + motos);
         lblTotal.setText("Total facturado: " + String.format("%.2f €", total));
+    }
+
+    @FXML
+    public void mover(ActionEvent actionEvent) {
+        SceneNavigator.navigateTo("vehiculo-form-view.fxml","Alta de vehículo");
     }
 }
