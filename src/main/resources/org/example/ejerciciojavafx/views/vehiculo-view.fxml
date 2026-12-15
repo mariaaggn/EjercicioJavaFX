@@ -28,7 +28,7 @@
                         <Insets left="20.0" top="10.0" />
                     </HBox.margin>
                 </TextField>
-                <ComboBox prefWidth="150.0" promptText="Filtra por Tipo">
+                <ComboBox fx:id="cmbTipo" prefWidth="150.0" promptText="Filtra por Tipo">
                     <HBox.margin>
                         <Insets left="30.0" top="10.0" />
                     </HBox.margin>
